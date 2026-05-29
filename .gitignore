@@ -5,5 +5,3 @@ __pycache__/
 .vscode/
 *.pyc
 *.log
-allure_results/*
-!allure_results/.gitkeep

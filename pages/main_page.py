@@ -22,8 +22,7 @@ class MainPage(BasePage):
         try:
             self.scroll_to_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
         except TimeoutException:
-            self.driver.refresh()
-            self.wait_page_loaded()
+            self.refresh_page()
             self.accept_cookies_if_visible()
             self.scroll_to_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
         self.click_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
@@ -38,11 +37,10 @@ class MainPage(BasePage):
         try:
             self.scroll_to_element(MainPageLocators.FAQ_SECTION)
         except TimeoutException:
-            self.driver.refresh()
-            self.wait_page_loaded()
+            self.refresh_page()
             self.accept_cookies_if_visible()
             self.scroll_to_element(MainPageLocators.FAQ_SECTION)
-        self.click_element(question_locator)
+        self.click_element_left_side(question_locator)
 
     @allure.step("Получить текст ответа FAQ с индексом {answer_index}")
     def get_faq_answer_text(self, answer_index):
@@ -64,6 +62,5 @@ class MainPage(BasePage):
         try:
             self.click_element(locator)
         except TimeoutException:
-            self.driver.refresh()
-            self.wait_page_loaded()
+            self.refresh_page()
             self.click_element(locator)

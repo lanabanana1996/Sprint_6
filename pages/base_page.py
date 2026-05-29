@@ -1,5 +1,6 @@
 import allure
 from selenium.common.exceptions import TimeoutException
+from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -15,6 +16,15 @@ class BasePage:
         self.driver.get(url)
         self.wait_page_loaded()
 
+    @allure.step("Обновить страницу")
+    def refresh_page(self):
+        self.driver.refresh()
+        self.wait_page_loaded()
+
+    @allure.step("Получить текущий URL")
+    def get_current_url(self):
+        return self.driver.current_url
+
     @allure.step("Найти элемент: {locator}")
     def find_element(self, locator, timeout=DEFAULT_TIMEOUT):
         return self.wait_visible(locator, timeout)
@@ -25,6 +35,18 @@ class BasePage:
         self.scroll_to_element(element)
         element = self.wait_clickable(locator, timeout)
         element.click()
+
+    @allure.step("Кликнуть по левой части элемента: {locator}")
+    def click_element_left_side(self, locator, timeout=DEFAULT_TIMEOUT):
+        element = self.wait_visible(locator, timeout)
+        self.scroll_to_element(element)
+        element = self.wait_clickable(locator, timeout)
+        x_offset = min(20, element.size["width"] // 4) - element.size["width"] // 2
+        ActionChains(self.driver).move_to_element_with_offset(
+            element,
+            x_offset,
+            0,
+        ).click().perform()
 
     @allure.step("Ввести текст в поле: {locator}")
     def send_keys(self, locator, text, timeout=DEFAULT_TIMEOUT, clear=True):
